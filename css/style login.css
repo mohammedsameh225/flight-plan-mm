@@ -1,0 +1,130 @@
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+body {
+    text-transform: capitalize;
+    font-family: 'Gill Sans', 'Gill Sans MT', Calibri, 'Trebuchet MS', sans-serif;
+}
+
+
+
+/* home1  */
+
+.home1 {
+    width: 100%;
+    height: 100vh;
+    background-image: 
+        linear-gradient(rgba(0, 0, 0, 0.42), rgba(0, 0, 0, 0.169)), 
+        url(../css/photo/download\ \(2\).jpg);
+    background-attachment: fixed;
+    background-position: center;
+    background-size: cover;
+    background-repeat: no-repeat;
+    display: flex;
+    align-items: center;
+    justify-content: space-around;
+}
+
+.info-login h2, .info-login p {
+    color: white;
+    text-shadow: 0px 0px 8px rgba(0, 0, 0, 0.5);
+}
+
+.info-login h2 {
+    text-transform: uppercase;
+}
+
+
+.login-home1 {
+    width: 400px;
+    height: 400px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: space-between;
+}
+.login-home1 input {
+    text-transform: capitalize;
+    display : block;
+    width: 320px;
+    height: 40px;
+    margin-top: 50px;
+    border: 1px solid black;
+    border-radius: 10px;
+    padding-left: 15px;
+    margin: auto;
+    margin-top: 60px;
+    font-family: 'Gill Sans', 'Gill Sans MT', Calibri, 'Trebuchet MS', sans-serif;
+}
+
+
+.b-login-home1 button {
+    width: 290px;
+    height: 50px;
+    border: 0;
+    border-radius: 5px ;
+    background: linear-gradient(135deg, #00AEEF 0%, #007BFF 100%);
+    display: block;
+    color: white;
+    text-transform: capitalize;
+    transition: all 0.4s;
+    margin-bottom: 20px;
+    cursor: pointer;
+    margin: auto;
+    font-size: 20px;
+    font-weight: bold;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+.b-login-home1 button:hover {
+    background-color: rgb(74, 74, 255);
+    background: linear-gradient(135deg, #008fc4 0%, #1888ff 100%);
+    color: black;
+    font-size: 22px;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+}
+
+
+
+
+.login-conteaner {
+    width: 28%;
+    height: 450px;
+    display: flex;
+    justify-content: center;
+    border-radius: 20px;
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.509);
+    background-color: rgba(255, 255, 255); 
+    backdrop-filter: blur(5px);
+}
+
+
+.contant-login {
+    width: 100%;
+    height: 100%;
+}
+
+input {
+    font-size: 13px;
+}
+
+.contant-login h2 {
+    margin-top: 10px;
+    font-size: 30px;
+    text-align: center;
+    font-weight:700;
+    background: linear-gradient(135deg, #00AEEF 0%, #007BFF 100%);
+    -webkit-text-fill-color: transparent;
+    -webkit-background-clip: text ;
+}
+
+
+.info-login h2 {
+    font-size: 40px;
+}
+
+.info-login p {
+    font-size: 25px;
+}
+

@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="stylesheet" href="css/style fp.css">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
+    <title> Generate FP</title>
+
+</head>
+<body>
+
+
+  <div class="page">
+    <h1 class="page-title">Flight Plan</h1>
+
+    <div class="top-alert">
+      <span class="alert-icon">✔</span>
+      <span id="fp-alert-text">Flight plan generated from optimized route (... to ...)</span>
+    </div>
+
+    <div class="content-layout">
+      <!-- Main content -->
+      <div class="main-content">
+        <div class="panel">
+          <div class="panel-title big-title">ICAO Flight Plan</div>
+
+          <div class="section">
+            <div class="section-title">Aircraft & Flight</div>
+
+            <div class="form-grid two-cols">
+              <div class="field">
+                <label for="aircraft">Aircraft</label>
+                <select id="aircraft" class="real-select">
+                  <option value="">-- Loading... --</option>
+                </select>
+              </div>
+
+              <div class="field">
+                <label for="folio">Type of Folio</label>
+                <select id="folio" class="real-select">
+                  <option>value ?</option>
+                  <option>value ?</option>
+                  <option>value ?</option>
+                  <option>value ?</option>
+                </select>
+              </div>
+
+              <div class="field">
+                <label for="flight-rules">Flight Rules</label>
+                <select id="flight-rules" class="real-select">
+                  <option>IFR (Instrument Flight Rules)</option>
+                  <option>VFR (Visual Flight Rules)</option>
+                </select>
+              </div>
+
+              <div class="field">
+                <label for="flight-type">Type of Flight</label>
+                <select  class="real-select">
+                  <option>S (Scheduled Air Service)</option>
+                  <option>N (Non-Scheduled Air Transport)</option>
+                  <option>G (General Aviation)</option>
+                  <option>M (Military)</option>
+                  <option>X (Other)</option>
+                </select>
+              </div>
+
+              <div class="field">
+                <label for="departure-airport">Departure Airport</label>
+                <select id="departure-airport" class="real-select">
+                  <option value="">-- Loading... --</option>
+                </select>
+              </div>
+
+              <div class="field">
+                <label for="destination-airport">Destination Airport</label>
+                <select id="destination-airport" class="real-select">
+                  <option value="">-- Loading... --</option>
+                </select>
+              </div>
+
+              <div class="field">
+                <label for="departure-time">Departure Time (UTC)</label>
+                <input id="departure-time" class="real-input" type="datetime-local" />
+              </div>
+
+              <div class="field">
+                <label for="route"> Max Altitude</label>
+                <input class="real-input" type="text" />
+              </div>
+
+              
+            </div>
+          </div>
+
+          <div class="section">
+            <div class="section-title">Route & Altitude</div>
+
+            <div class="form-grid two-cols">
+              <div class="field">
+                <label for="cruise-speed">Cruise Speed (TAS):</label>
+                <div class="double-input">
+                  <select  class="left-value-select">
+                    <option> value ? </option>
+                    <option> value ? </option>
+                    <option> value ? </option>
+                    <option> value ? </option>
+                  </select>
+
+                  <div class="mini-box">TAS</div>
+
+                </div>
+              </div>
+
+              <div class="field">
+                <label for="cruising-level">Cruising Level</label>
+                <input class="real-select" type="text">
+                  
+              </div>
+
+              <div class="field full">
+                <label for="route">Route</label>
+                <input id="route-input" class="real-input" type="text" value="DCT" />
+              </div>
+
+              <div class="field full">
+                <label for="route-notes">Route Notes</label>
+                <textarea  class="real-textarea"></textarea>
+              </div>
+            </div>
+          </div>
+
+          <div class="bottom-sections">
+            <div class="mini-section">
+              <div class="mini-content time-row">
+                <label for="elapsed-time"><strong>Estimated Elapsed Time:</strong></label>
+                <input id="eet-input" class="real-input inline-input" type="text" value="" />
+              </div>
+            </div>
+
+            <div class="mini-section">
+              <div class="mini-content toggle-line">
+                <label for="fuel-toggle"><strong>Fuel On Board/Endurance:</strong></label>
+                <label class="switch">
+                  <input  type="checkbox" checked />
+                  <span class="slider"></span>
+                </label>
+              </div>
+            </div>
+
+            <div class="mini-section">
+              <div class="section-title small-title">Alternates</div>
+              <select id="alternate-airport" class="real-select">
+                <option value=""> None </option>
+              </select>
+              <button class="save-export-btn">Save & Export Flight Plan</button>
+              <button class="copy-format-btn"> Copy ICAO Format</button>
+            </div>
+
+            <div class="mini-section">
+              <div class="section-title small-title">Additional Info</div>
+              <textarea  class="real-textarea small-area"></textarea>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Right side -->
+      <div class="right-panel">
+        <div class="panel small-panel">
+          <div class="panel-title">Route Map Preview</div>
+          <div class="map-preview">
+            <img src="css/photo/a8af4044702660b6a5e668d9e163dfef 2.png" alt="Map" />
+          </div>
+        </div>
+
+        <div class="panel small-panel">
+          <div class="panel-title">Route Summary</div>
+          <div class="summary-list">
+            <div id="summary-route-display" class="summary-row"><strong>Route:</strong> </div>
+            <div id="fp-cruising-level" class="summary-row"><span>Cruising Level:</span> <strong></strong></div>
+            <div class="summary-row"><span>Distance:</span> <strong></strong></div>
+            <div class="summary-row"><span>Estimated Time:</span> <strong>Time ? </strong></div>
+            <div class="summary-row"><span>Fuel Burn:</span> <strong></strong></div>
+          </div>
+        </div>
+
+        <div class="panel small-panel">
+          <div class="panel-title">Weather Summary</div>
+          <ul class="bullet-summary">
+            <li><strong>Wind Speed:</strong> </li>
+            <li><strong>Wind Direction:</strong> </li>
+            <li><strong>Humidity:</strong>  </li>
+            <li><strong>Visibility:</strong>  </li>
+            <li><strong>Temperature:</strong>  </li>
+            <li><strong>Risk Level:</strong>  </li>
+            <li><strong>Pressure hPa:</strong>  </li>
+            
+
+          </ul>
+        </div>
+
+        <div class="right-actions">
+          <button  id="fp-edit-route-btn" class="btn-light" type="button">Edit Route</button>
+          <button id="fp-export-pdf-btn" class="btn-primary" type="button">Export PDF</button>
+        </div>
+        <!-- Airport Info Panel -->
+        <div class="panel small-panel" id="airport-info-panel" style="margin-top:16px;display:none;">
+          <div class="panel-title" style="display:flex;align-items:center;gap:8px;">
+            <span style="background:#00AEEF;border-radius:8px;padding:4px 8px;font-size:13px;">✈</span>
+            <span id="airport-info-name">Airport Info</span>
+          </div>
+          <div style="padding:8px 4px;font-size:12px;color:#aaa;">
+            <div style="margin-bottom:4px;"><span style="color:#ccc;">ICAO:</span> <strong id="ai-icao">—</strong></div>
+            <div style="margin-bottom:4px;"><span style="color:#ccc;">Name:</span> <span id="ai-name">—</span></div>
+            <div style="margin-bottom:4px;"><span style="color:#ccc;">Location:</span> <span id="ai-location">—</span></div>
+            <div style="margin-bottom:4px;"><span style="color:#ccc;">Elevation:</span> <span id="ai-elevation">—</span></div>
+            <div style="margin-bottom:12px;"><span style="color:#ccc;">Time Zone:</span> <span id="ai-timezone">—</span></div>
+
+            <div style="font-weight:700;color:#fff;margin-bottom:6px;font-size:13px;">Runways</div>
+            <div id="ai-runways" style="margin-bottom:12px;"></div>
+
+            <div style="display:flex;justify-content:space-between;margin-bottom:4px;">
+              <span>ATIS</span><strong id="ai-atis">—</strong>
+            </div>
+            <div style="display:flex;justify-content:space-between;margin-bottom:4px;">
+              <span>Ground</span><strong id="ai-ground">—</strong>
+            </div>
+            <div style="display:flex;justify-content:space-between;margin-bottom:4px;">
+              <span>Tower</span><strong id="ai-tower">—</strong>
+            </div>
+            <div style="display:flex;justify-content:space-between;">
+              <span>Approach</span><strong id="ai-approach">—</strong>
+            </div>
+          </div>
+        </div>
+
+        <div class="panel small-panel" style="margin-top:16px;">
+          <div class="panel-title">My Recent Flight Plans</div>
+          <div id="my-flights-list" style="padding:8px 0;">
+            <p style="color:#aaa;font-size:13px;">Loading...</p>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </div>
+
+<script src="js/api.js"></script>
+<script src="js/fp.js"></script>
+</body>
+</html>
